@@ -44,6 +44,12 @@ def check_excuse(line):
         abort("the excuse must fit on one line")
     if line != line.strip():
         abort("the excuse must not start or end with white space")
+    # One sentence, one excuse: exactly one sentence-ending mark, and
+    # it must be the last character. A second sentence would make the
+    # line two excuses wearing one line's clothes.
+    terminators = sum(1 for c in line if c in ".!?")
+    if terminators != 1 or line[-1] not in ".!?":
+        abort("the excuse must be exactly one sentence")
     # A one-line excuse should read as a single spoken sentence.
     words = [t for t in line.split() if any(c.isalpha() for c in t)]
     if not MIN_WORDS <= len(words) <= MAX_WORDS:
